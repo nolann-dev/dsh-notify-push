@@ -19,7 +19,7 @@
 因此即使 Harness 标签页已经关闭、笔记本已经合盖，它依然能送到。
 
 ```
-Settings ▸ Notify Push       v0.5.0 Author: icrefin [icrefinai@gmail.com]
+Settings ▸ Notify Push       v0.5.1 Author: icrefin [icrefinai@gmail.com]
 └── 投递状态、可编辑的配置表单、
     需要订阅的服务器和 topic（原样给出）、
     已启用的触发条件、实时预览、投递日志，
@@ -122,8 +122,10 @@ Blue · Green
 ## 安装
 
 这个 fork（`nolann-dev/dsh-notify-push`）跟随 DeepSeek Harness 0.2.3 运行时：
-`engines.dsh` 为 `>=0.2.3-alpha.4 <0.2.4-0`，peer 依赖换成了 0.2.3-alpha.4，
-构建产物 `lib/` 已随仓库提交，因此按 Git 依赖安装不需要再构建：
+`engines.dsh` 为 `>=0.2.3-alpha.3 <0.2.4-0`，peer 依赖接受 `^0.2.3-alpha.3`，
+构建产物 `lib/` 已随仓库提交，因此按 Git 依赖安装不需要再构建。代码在
+0.2.3-alpha.3 与 0.2.3-alpha.4 上都验证过：本插件用到的 API 在这两个版本中
+一致，React 19.3 也由两者提供。
 
 ```sh
 dsh plugin add github:nolann-dev/dsh-notify-push
@@ -139,7 +141,7 @@ dsh plugin add github:nolann-dev/dsh-notify-push
 ```sh
 pnpm install
 pnpm check                              # 同时 typecheck 前后两半、构建，然后跑 vitest
-pnpm run pack                           # -> dist/dsh-notify-push-0.5.0.tgz
+pnpm run pack                           # -> dist/dsh-notify-push-0.5.1.tgz
 ```
 
 ## 配置
