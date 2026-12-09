@@ -19,7 +19,7 @@
 因此即使 Harness 标签页已经关闭、笔记本已经合盖，它依然能送到。
 
 ```
-Settings ▸ Notify Push       v0.4.4 Author: icrefin [icrefinai@gmail.com]
+Settings ▸ Notify Push       v0.5.0 Author: icrefin [icrefinai@gmail.com]
 └── 投递状态、可编辑的配置表单、
     需要订阅的服务器和 topic（原样给出）、
     已启用的触发条件、实时预览、投递日志，
@@ -121,15 +121,26 @@ Blue · Green
 
 ## 安装
 
+这个 fork（`nolann-dev/dsh-notify-push`）跟随 DeepSeek Harness 0.2.3 运行时：
+`engines.dsh` 为 `>=0.2.3-alpha.4 <0.2.4-0`，peer 依赖换成了 0.2.3-alpha.4，
+构建产物 `lib/` 已随仓库提交，因此按 Git 依赖安装不需要再构建：
+
 ```sh
-pnpm install
-pnpm check                              # 同时 typecheck 前后两半、构建，然后跑 vitest
-pnpm run pack                           # -> dist/dsh-notify-push-0.4.3.tgz
+dsh plugin add github:nolann-dev/dsh-notify-push
 ```
 
 桌面版 profile 归 Electron 应用所有，所以 `dsh plugin add` 会拒绝它：请在
-**Settings → Plugins** 中安装打包好的 tarball。往正在运行的 profile 里新增
-bundle 后需要**重启**才能导入其入口；浏览器这一半还需要刷新页面。
+**Settings → Plugins** 中安装 `github:nolann-dev/dsh-notify-push`。往正在运行
+的 profile 里新增 bundle 后需要**重启**才能导入其入口；浏览器这一半还需要
+刷新页面。
+
+也可以从本地 checkout 构建：
+
+```sh
+pnpm install
+pnpm check                              # 同时 typecheck 前后两半、构建，然后跑 vitest
+pnpm run pack                           # -> dist/dsh-notify-push-0.5.0.tgz
+```
 
 ## 配置
 

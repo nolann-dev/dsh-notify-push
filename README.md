@@ -10,7 +10,7 @@ network to a push service you choose, so it arrives while the Harness tab is
 closed and the laptop lid is shut.
 
 ```
-Settings ▸ Notify Push       v0.4.3 Author: icrefin [icrefinai@gmail.com]
+Settings ▸ Notify Push       v0.5.0 Author: icrefin [icrefinai@gmail.com]
 └── delivery state, an editable configuration form,
     the exact server and topic to subscribe to, armed triggers,
     a live preview, the delivery log,
@@ -109,16 +109,27 @@ served from, which is how the harness's own channels address the host.
 
 ## Install
 
+This fork (`nolann-dev/dsh-notify-push`) tracks the DeepSeek Harness 0.2.3
+runtime: `engines.dsh` is `>=0.2.3-alpha.4 <0.2.4-0`, the peer packages are the
+0.2.3-alpha.4 releases, and the built `lib/` is committed, so a Git install needs
+no build step:
+
 ```sh
-pnpm install
-pnpm check                              # typecheck both halves, build, then vitest
-pnpm run pack                           # -> dist/dsh-notify-push-0.4.6.tgz
+dsh plugin add github:nolann-dev/dsh-notify-push
 ```
 
 The desktop profile is owned by the Electron application, so `dsh plugin add`
-refuses it: install the packed tarball from **Settings → Plugins**. A bundle
-added to a running profile needs a **restart** before its entry can be imported;
-the browser half additionally needs the page reloaded.
+refuses it: install `github:nolann-dev/dsh-notify-push` from **Settings →
+Plugins**. A bundle added to a running profile needs a **restart** before its
+entry can be imported; the browser half additionally needs the page reloaded.
+
+From a checkout instead:
+
+```sh
+pnpm install
+pnpm check                              # typecheck both halves, build, then vitest
+pnpm run pack                           # -> dist/dsh-notify-push-0.5.0.tgz
+```
 
 ## Configure
 
